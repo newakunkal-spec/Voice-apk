@@ -25,6 +25,9 @@ sealed interface SttResult {
  * Di Android 13+ pengenal on-device dipakai bila tersedia (suara tidak meninggalkan perangkat).
  * Pengenal online hanya dipakai jika pengguna mengizinkannya di Pengaturan.
  */
+// SpeechRecognizer.ERROR_SERVER_DISABLED (API 31) tidak terbaca oleh compiler; nilainya 14.
+private const val ERROR_SERVER_DISABLED = 14
+
 class SpeechEngine(private val ctx: Context) {
 
     /** Null jika pengenalan suara dapat dipakai dengan pengaturan saat ini, selain itu pesan penjelasan. */
@@ -104,7 +107,7 @@ class SpeechEngine(private val ctx: Context) {
             SttResult.Failed(SttResult.Kind.FATAL, "Tidak ada koneksi internet untuk pengenalan suara online. Gunakan pengenalan offline.")
         SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE ->
             SttResult.Failed(SttResult.Kind.FATAL, "Paket bahasa Indonesia belum terpasang untuk pengenalan suara.")
-        SpeechRecognizer.ERROR_SERVER_DISABLED ->
+        ERROR_SERVER_DISABLED ->
             SttResult.Failed(SttResult.Kind.FATAL, "Layanan pengenalan suara dinonaktifkan di perangkat ini.")
         else -> SttResult.Failed(SttResult.Kind.TRANSIENT, "Pengenalan suara terganggu (kode $code).")
     }
